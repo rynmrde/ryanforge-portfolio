@@ -1,53 +1,50 @@
-# RyanForge Portfolio
+# RyanForge portfolio demonstrations
 
 **Python & API Automation Developer | Back-End Scripts, Data Workflows, and QA**
 
-RyanForge builds practical technical deliverables for clearly scoped problems: Python and JavaScript/TypeScript utilities, API integrations, back-end automation, structured data workflows, targeted testing, and concise technical documentation.
+This repository contains three independent technical demonstrations. They are not client projects and make no claim about prior paid work, client outcomes, endorsements, certifications, or years of experience.
 
-The working approach is straightforward: clarify the input and acceptance criteria, implement the smallest maintainable solution, validate the result, and provide a concise hand-off with reproducible instructions.
+Each example is local, reproducible, and tested with included fixtures.
 
-## Core capabilities
+## 1. API health-status classifier
 
-| Primary capability | Typical deliverable |
-|---|---|
-| Python and API integration | Focused scripts, API connectors, configuration notes, error handling, and verification guidance. |
-| Structured data workflows | Cleaning, validation, transformation, and packaging of CSV, JSON, XML, and spreadsheet data. |
-| Automation and back-end scripting | Reproducible workflow utilities with clear inputs, outputs, and operational notes. |
-| Debugging, tests, and QA | Targeted fixes, validation against observed results, and explicit test evidence. |
-| Technical research and documentation | Concise source-cited research and implementation documentation for well-defined technical questions. |
+`api_health_check/worker_health_check.py` classifies sample HTTP and transport outcomes into bounded states and writes JSON and CSV reports. It accepts a non-sensitive worker label and does not make network requests or handle credentials.
 
-## Independent technical demonstrations
+The included test covered five scenarios: a successful response, timeout, authentication error, rate limit, and server error. The observed classifications were `ready`, `temporary_failure`, `authentication_related`, `cooldown`, and `temporary_failure`.
 
-> The following material is presented as independent technical work and reusable demonstrations. It does **not** claim prior paid work, client outcomes, endorsements, certifications, awards, or years of experience.
+```bash
+cd api_health_check
+python3 worker_health_check.py --scenario success --output-dir output
+```
 
-### Resilient API Worker Health Check
+## 2. CSV data-validation utility
 
-**Problem.** Technical workflows need a compact way to distinguish successful API access from temporary timeouts, server failures, and authentication failures without exposing credentials.
+`data_validation/validate_contacts.py` validates local CSV data against required `id`, `email`, and `country` columns. It writes a JSON validation report and a cleaned CSV containing only valid rows.
 
-**Independent solution.** A minimal health-check utility sends a small, non-production request per configured worker, records only worker identifier, HTTP result, state, model, and timestamp, and classifies outcomes into ready, temporary failure, cooldown, or authentication-related states. Secrets are read from the environment and are not written to the report.
+The included four-row fixture produced two valid rows and two documented validation issues: one invalid email address and one missing email value.
 
-**Demonstrates.** API integration, secure secret handling, timeouts, status classification, CSV reporting, and recovery-oriented observability.
+```bash
+cd data_validation
+python3 validate_contacts.py sample_contacts.csv --output-dir output
+```
 
-### Freelance Payment-Safety Readiness Framework
+## 3. Release-readiness QA checker
 
-**Problem.** Small crypto-denominated freelance jobs can carry substantial non-payment risk when scope, acceptance criteria, or funding status are not verified before work begins.
+`release_qa/release_readiness.py` checks local manifest metadata, required file presence, and simple secret-marker patterns. It writes a JSON report that identifies each check and its result.
 
-**Independent solution.** A pre-flight framework separates discovery, opportunity assessment, contract confirmation, escrow verification, delivery evidence, and receipt verification. It treats actual funds received as the only completed-payment event.
+The included fixture passed seven checks covering required metadata, required files, and the absence of the demo's secret-marker patterns.
 
-**Demonstrates.** Requirements analysis, risk controls, escrow-gating logic, and structured operating documentation.
+```bash
+cd release_qa
+python3 release_readiness.py manifest.json --output output/release_readiness_report.json
+```
 
-### Marketplace Monitoring Specification
+## Working approach
 
-**Problem.** Monitoring new technical work should avoid stale listings, duplicates, low-confidence payment paths, and unintended actions.
+For clearly scoped work, RyanForge confirms the required inputs and acceptance criteria, builds the smallest maintainable solution, validates observable results, and supplies concise hand-off instructions. Relevant work includes Python utilities, API integrations, data cleanup and validation, debugging, targeted tests, QA, and technical documentation.
 
-**Independent solution.** A monitoring specification calls for read-only discovery first, open-status and deadline checks, deduplication, feasibility and payment-risk scoring, and a hard separation between monitoring and actions such as bidding, messaging, delivery, or withdrawals.
+RyanForge takes on work only when the inputs, access, timeline, and success criteria are concrete enough to support a professional delivery.
 
-**Demonstrates.** Safe workflow design, structured decision criteria, and reproducible analysis.
+## Reproducing the demonstrations
 
-## Working principles
-
-RyanForge accepts contained work when required inputs, access, timeline, and success criteria are concrete enough to deliver professionally. Important claims in research are source-checked. A test is never represented as passing unless it has been observed to pass. Payment-protected work is not started until the agreed funding mechanism is verified.
-
-## Contact and engagement
-
-Please use the relevant marketplace or project channel for scoped technical work. A strong initial brief includes the desired outcome, relevant inputs or API documentation, required output format, deadline, and acceptance criteria.
+Run the commands in each section with Python 3. The demonstrations use only the Python standard library and the included local fixtures.

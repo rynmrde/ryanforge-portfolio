@@ -1,0 +1,5 @@
+id,email,country
+1,valid@example.com,US
+2,broken-email,CA
+3,,GB
+4,second.valid@example.org,DE

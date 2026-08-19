@@ -1,0 +1,6 @@
+{
+  "project_name": "release-qa-demo",
+  "version": "0.1.0",
+  "required_files": ["README.txt", "notes.txt"],
+  "text_files_to_scan": ["README.txt", "notes.txt"]
+}

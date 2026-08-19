@@ -1,0 +1,1 @@
+Validation fixture: metadata, required-file presence, and basic secret-marker checks are expected to pass.
